@@ -171,7 +171,7 @@ export function initStory(root) {
   // Four pre-blurred copies of the ring are made once per resize; each slit is cut from the copy its distance asks for.
   const BLURS = [0.4, 1.4, 2.8, 4.6], ALPHAS = [1, .85, .7, .55]
   const greys = BLURS.map(() => document.createElement('canvas')), gctxs = greys.map((c) => c.getContext('2d'))
-  const radius = () => RS / 2 - (innerWidth <= 560 ? 24 : 36)    // phones hide the outer labels, so the ring can use that room
+  const radius = () => RS / 2 - (innerWidth <= 560 ? 56 : 36)    // phones: a little smaller ring, so the step labels fit around it
   function drawTick(c, i, rad) {
     const a = (2 * Math.PI * (i + 0.5)) / NT, major = i % 12 === 0, h = major ? 22 : 8   // 5 long slits mark the steps
     c.lineWidth = major ? 3.5 : 2
@@ -194,7 +194,7 @@ export function initStory(root) {
     gctxs.forEach((g, k) => { g.setTransform(PR, 0, 0, PR, 0, 0); g.clearRect(0, 0, RS, RS); g.globalAlpha = ALPHAS[k]
       g.filter = `blur(${BLURS[k]}px)`; g.lineCap = 'round'; g.strokeStyle = '#d4d4db'; arcs(g, 0, 2 * Math.PI, radius()); g.filter = 'none'; g.globalAlpha = 1 })
     const rad = radius()
-    lblEls.forEach((el, i) => { const a = -Math.PI / 2 + SEG * (i + 0.5), rr = rad + 30; el.style.left = RS / 2 + Math.cos(a) * (rr + 14) + 'px'; el.style.top = RS / 2 + Math.sin(a) * (rr + 14) + 'px' })
+    lblEls.forEach((el, i) => { const a = -Math.PI / 2 + SEG * (i + 0.5), rr = rad + (innerWidth <= 560 ? 34 : 44); el.style.left = RS / 2 + Math.cos(a) * rr + 'px'; el.style.top = RS / 2 + Math.sin(a) * rr + 'px' })
     drawn = null
   }
   function dialProgress() {

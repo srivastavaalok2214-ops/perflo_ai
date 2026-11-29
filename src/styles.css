@@ -288,8 +288,8 @@
     .story .fx-pin{overflow:hidden;gap:clamp(20px,4svh,40px);padding:76px 16px 24px}
     .story .fx-head p{font-size:17px}
     .story .dial{width:min(90vw,56svh)}
-    .story .lbls{display:none}
-    .story .ctr{inset:20%}
+    .story .lbls span{font-size:11px} .story .lbls span i{font-size:9.5px;margin-right:4px}
+    .story .ctr{inset:23%}
     .story .v .ask{padding:7px 10px}
     .story .v .sc-k{font-size:11.5px;margin-bottom:6px;color:var(--blue)}
     .story .mini{font-size:12px;padding:4px 0;gap:8px}
