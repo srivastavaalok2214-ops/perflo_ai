@@ -78,7 +78,7 @@ export function initStory(root) {
     return [d]
   }
 
-  let T = [], W = 0, H = 0
+  let T = [], W = 0, H = 0, local = false
   function setup() {
     th.innerHTML = ''
     T = build().map((d) => {
@@ -96,7 +96,16 @@ export function initStory(root) {
       for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1])
       return { p2: new Path2D(d), behind, len, ys, xs, yr, STEP, f: 0, target: 0, dash: '' }
     })
-    W = innerWidth; H = innerHeight
+    // phones scroll natively (touch, on the compositor): a screen-fixed canvas redrawn in rAF lags a frame behind the
+    // page there, so the liquid shudders off the line. On phones the canvas lives inside the section and scrolls with it.
+    local = innerWidth <= 820
+    if (local) {
+      W = sec.offsetWidth; H = sec.offsetHeight
+      Object.assign(out.style, { position: 'absolute', left: '0px', top: '0px' })
+    } else {
+      W = innerWidth; H = innerHeight
+      Object.assign(out.style, { position: '', left: '', top: '' })
+    }
     out.width = W; out.height = H; out.style.width = W + 'px'; out.style.height = H + 'px'
     prevBox = null
     progress()
@@ -114,7 +123,8 @@ export function initStory(root) {
   }
 
   let prevBox = null
-  function drawThread(now, K, SR) {
+  function drawThread(now, K, SRscreen) {
+    const SR = local ? { left: 0, top: 0 } : SRscreen
     let box = null
     T.forEach((s) => {
       s.f += (s.target - s.f) * K; if (Math.abs(s.target - s.f) < 0.3) s.f = s.target
@@ -131,7 +141,8 @@ export function initStory(root) {
       box = box ? { x: Math.min(box.x, bx.x), y: Math.min(box.y, bx.y), w: Math.max(box.x + box.w, bx.x + bx.w) - Math.min(box.x, bx.x), h: Math.max(box.y + box.h, bx.y + bx.h) - Math.min(box.y, bx.y) } : bx
     })
     if (prevBox) ctx.clearRect(prevBox.x, prevBox.y, prevBox.w, prevBox.h)
-    if (!box || box.y > H || box.y + box.h < 0) { prevBox = null; return }
+    const sy = local ? SRscreen.top : 0                               // box position on screen, for culling + liquid sampling
+    if (!box || box.y + sy > innerHeight || box.y + sy + box.h < 0) { prevBox = null; return }
     renderLiquid(now)
     ctx.save()
     ctx.beginPath(); ctx.rect(box.x, box.y, box.w, box.h); ctx.clip()
@@ -147,7 +158,8 @@ export function initStory(root) {
     ctx.setTransform(1, 0, 0, 1, 0, 0)
     // fill the stroke with the liquid: same mapping as before (the 512px render stretched over the screen)
     ctx.globalCompositeOperation = 'source-in'
-    ctx.drawImage(glc, (box.x / W) * 512, (box.y / H) * 512, (box.w / W) * 512, (box.h / H) * 512, box.x, box.y, box.w, box.h)
+    const VW = innerWidth, VH = innerHeight
+    ctx.drawImage(glc, (box.x / VW) * 512, ((box.y + sy) / VH) * 512, (box.w / VW) * 512, (box.h / VH) * 512, box.x, box.y, box.w, box.h)
     ctx.restore()
     prevBox = box
   }

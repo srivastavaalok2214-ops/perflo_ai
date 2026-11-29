@@ -6,7 +6,7 @@ export default function BottomBlur() {
   const ref = useRef(null)
   useEffect(() => {
     const el = ref.current
-    const f = () => { el.style.opacity = Math.max(0, 1 - scrollY / (innerHeight * 0.35)).toFixed(3) }
+    const f = () => { const o = Math.max(0, 1 - scrollY / (innerHeight * 0.35)); el.style.opacity = o.toFixed(3); el.style.visibility = o > 0 ? 'visible' : 'hidden' }
     f(); addEventListener('scroll', f, { passive: true }); addEventListener('resize', f)
     return () => { removeEventListener('scroll', f); removeEventListener('resize', f) }
   }, [])
