@@ -1,0 +1,97 @@
+/* ---------- the acted-out story cards ---------- */
+.cmp { position: relative; }
+.cmp-state { transition: color .3s; }
+.cmp-rows { position: relative; }
+/* rows sit in fixed slots; sorting just moves them to their new slot */
+.cmp-row { position: absolute; left: 0; right: 0; top: 0; height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 4px; border-radius: 10px;
+  transition: transform .7s cubic-bezier(.65,0,.2,1), background .4s, box-shadow .3s; }
+.cmp-row::before { transition: opacity .3s; }
+.cmp-row::before { content: ""; position: absolute; left: 4px; right: 4px; top: 0; height: 1px; background: var(--line); }
+.cmp-row .sc-t { flex: 1; min-width: 0; }
+.cmp-row .sc-t b { display: block; font-size: 14.5px; font-weight: 500; }
+.cmp-row .sc-t small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--mute); transition: color .3s; }
+.cmp-row.best { background: #f5f8ff; }
+.cmp-row.first::before, .cmp-row.best::before { opacity: 0; }
+.cmp-row.best .sc-t small { color: #2f5cff; }
+.cmp-row.picked { box-shadow: inset 0 0 0 1.5px #2f5cff; }
+
+/* a price: a small blue underline sweeps under it when the cursor reads it; struck through once it loses */
+.cmp-p { position: relative; margin-right: 6px; font-size: 14.5px; font-weight: 500; font-variant-numeric: tabular-nums; transition: color .4s; }
+.cmp-p::before { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; border-radius: 2px; background: #2f5cff; transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.cmp-p.seen::before { transform: scaleX(1); }
+.cmp-p::after { content: ""; position: absolute; left: -2px; right: -2px; top: 52%; height: 1.5px; background: #b4b4ba; transform: scaleX(0); transform-origin: left; transition: transform .45s .25s cubic-bezier(.2,.7,.2,1); }
+.cmp-p.cut { color: var(--mute); }
+.cmp-p.cut::before { transform: scaleX(0); }
+.cmp-p.cut::after { transform: scaleX(1); }
+
+/* the cursor */
+.cmp-cursor { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; opacity: 0; transition: transform .65s cubic-bezier(.45,.05,.25,1), opacity .3s; }
+.cmp-cursor.on { opacity: 1; }
+.cmp-cursor svg { display: block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.18)); }
+.cmp-cursor .ring { position: absolute; left: -12px; top: -12px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(47,92,255,.6); opacity: 0; transform: scale(.4); }
+.cmp-cursor .ring.go { animation: cmp-click .45s ease-out; }
+@keyframes cmp-click { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.5); } }
+@media (prefers-reduced-motion: reduce) { .cmp-row, .cmp-p::before, .cmp-p::after, .cmp-cursor { transition: none; } }
+
+/* ---------- shared: placeholders, focus, blinking caret ---------- */
+.scn { position: relative; }
+.scn .ph { font-style: normal; color: #a8a8af; }
+.scn .caret { animation: scn-blink 1s steps(1) infinite; }
+@keyframes scn-blink { 50% { opacity: 0; } }
+.scn .ask, .scn .q { transition: border-color .25s, box-shadow .25s; }
+.scn .ask.focus, .scn .q.focus { border-color: #2f5cff; box-shadow: 0 0 0 3px rgba(47,92,255,.12); }
+
+/* 01 ask: the sent line lands above the box */
+.ask-feed { height: 44px; display: flex; justify-content: flex-end; align-items: flex-start; margin-bottom: 10px; }
+.ask-bubble { max-width: 86%; padding: 9px 13px; border-radius: 14px 14px 4px 14px; background: #111; color: #fff; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; transform: translateY(14px) scale(.96); transform-origin: right bottom; transition: opacity .35s, transform .45s cubic-bezier(.2,.8,.2,1); }
+.ask-bubble.on { opacity: 1; transform: none; }
+.scn .send { transition: background .2s, transform .12s; background: #b9b9bf; }
+.scn .send.ready { background: #1a1a1d; }
+
+/* 02 search: rows wait as grey bars, then arrive one by one */
+.srch-n { font-variant-numeric: tabular-nums; }
+.srch-row { position: relative; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .45s cubic-bezier(.2,.8,.2,1); }
+.srch-row.in { opacity: 1; transform: none; }
+.srch-row.wait { opacity: 1; transform: none; }
+.srch-row.wait > * { visibility: hidden; }
+.srch-row.wait::after { content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 14px; margin-top: -7px; border-radius: 7px;
+  background: linear-gradient(90deg, #f0f0f2 0%, #e4e4e8 50%, #f0f0f2 100%); background-size: 200% 100%; animation: scn-shimmer 1.1s linear infinite; }
+@keyframes scn-shimmer { to { background-position: -200% 0; } }
+
+/* 04 choose: the add button turns into the quantity, the button shows it's working */
+.chs-add { flex: none; height: 30px; padding: 0 12px; border-radius: 8px; display: grid; place-items: center; font-size: 13px; font-weight: 500; color: #fff;
+  background: #1a1a1d; transition: background .25s, color .25s; }
+.chs-add.done { background: transparent; color: var(--ink); font-size: 14.5px; }
+.scn .cart b { font-variant-numeric: tabular-nums; }
+.scn .sc-btn { display: flex; align-items: center; justify-content: center; }
+.scn .sc-btn.busy { background: #2a2a2e; }
+.dots { display: inline-flex; gap: 3px; margin-left: 8px; }
+.dots i { width: 4px; height: 4px; border-radius: 50%; background: #fff; animation: scn-dot 1s infinite ease-in-out; }
+.dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes scn-dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+
+/* 05 pay: the order going out, the check, the block, then the work handed back */
+.pay-scn .pay-wait { opacity: 0; transition: opacity .4s; }
+.pay-scn .pay-wait.on { opacity: 1; }
+.pay-slot { position: relative; }
+.pay-scn .msg { opacity: 0; transition: opacity .2s; }
+.pay-scn .msg.on { opacity: 1; transition: opacity .45s .3s; }
+.pay-bar { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--ink2); opacity: 0; transition: opacity .25s; }
+.pay-bar.on { opacity: 1; transition: opacity .3s; }
+.pay-bar i { display: block; height: 4px; border-radius: 4px; background: #ececef; overflow: hidden; position: relative; }
+.pay-bar i::after { content: ""; position: absolute; inset: 0; width: 40%; border-radius: inherit; background: #2f5cff; animation: scn-run 1.1s ease-in-out infinite; }
+.pay-bar i.bad::after { width: 100%; animation: none; background: #dc2626; }
+@keyframes scn-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.pay-scn .wallx { display: flex; align-items: center; gap: 10px; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .4s cubic-bezier(.2,.8,.2,1); }
+.pay-scn .wallx.on { opacity: 1; transform: none; }
+.pay-scn .wallx > i { flex: none; width: 16px; height: 16px; border: 1.5px solid #c2410c; border-radius: 4px; position: relative; }
+.pay-scn .wallx > i.x::before, .pay-scn .wallx > i.x::after { content: ""; position: absolute; left: 2px; right: 2px; top: 6px; height: 1.6px; background: #c2410c; transform: rotate(45deg); }
+.pay-scn .wallx > i.x::after { transform: rotate(-45deg); }
+.pay-scn .wallx.shake { animation: scn-shake .45s; }
+@keyframes scn-shake { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+.pay-scn .todo { opacity: 0; transform: translateY(-10px); transition: opacity .35s, transform .45s cubic-bezier(.2,.8,.2,1); }
+.pay-scn .todo.on { opacity: 1; transform: none; }
+.pay-scn .ask2 { opacity: 0; transition: opacity .4s .2s; }
+.pay-scn .ask2.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .scn *, .scn *::before, .scn *::after { animation: none !important; transition: none !important; } }

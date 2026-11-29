@@ -1,0 +1,373 @@
+
+  :root{ --ink:#0b0b0c; --ink2:#3d3d42; --mute:#6e6e75; --grey:#9a9aa1; --line:#ececee; --line2:#e2e2e5; --bg:#fff; --accent:#ff6a1a;
+         --ok:#1f9d55; --warn:#d97706; --bad:#dc2626; --blue:#4f6bed }
+  *{box-sizing:border-box;margin:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  html{scrollbar-width:none} html::-webkit-scrollbar{display:none}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+  /* ---------- buttons (slightly raised: top highlight + darker bottom edge, no outer shadow) ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:10px;font-size:14.5px;font-weight:500;white-space:nowrap;transition:transform .12s ease, background .15s}
+  .btn:active{transform:translateY(1px)}
+  .btn-dark{color:#fff;background:linear-gradient(#2a2a2e,#0f0f11);border:1px solid #0b0b0c;border-bottom-color:#000;box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -2px 0 rgba(0,0,0,.35)}
+  .btn-dark:hover{background:linear-gradient(#36363b,#151518)}
+  .btn-light{color:var(--ink);background:linear-gradient(#ffffff,#f4f4f3);border:1px solid var(--line2);border-bottom-color:#d3d3d7;box-shadow:inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0,0,0,.04)}
+  .btn-light:hover{background:linear-gradient(#fff,#efefed)}
+  .btn .arr{transition:transform .15s} .btn:hover .arr{transform:translateX(2px)}
+
+  /* ---------- nav ---------- */
+  /* same nav as before: full-width sticky bar with a hairline under it */
+  .topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1200px;margin:0 auto;height:64px;padding:0 24px;display:flex;align-items:center;gap:28px}
+  .nav .logo img{height:26px;display:block}
+  .links{display:flex;gap:26px;margin:0 auto;font-size:14px;font-weight:500;color:var(--ink2)}
+  .links a{display:inline-flex;align-items:center;gap:4px;transition:color .15s}
+  .links a:hover{color:var(--ink)}
+  .links svg{width:12px;height:12px;opacity:.6}
+  .nav .btn{height:36px;font-size:13.5px;padding:0 14px}
+  /* menu button + drop-down list, only below 1100px where the links are hidden */
+  .mbtn{display:none;width:36px;height:36px;border-radius:9px;border:1px solid var(--line2);place-items:center;flex:none;background:#fff}
+  .mbtn svg{width:18px;height:18px}
+  .mnav{display:none}
+  @media (max-width:1100px){
+    .mbtn{display:grid}
+    .nav{gap:10px}
+    .mnav{display:flex;flex-direction:column;max-width:1200px;margin:0 auto;padding:0 24px;overflow:hidden;max-height:0;transition:max-height .35s cubic-bezier(.2,.8,.2,1), padding .35s}
+    .mnav a{display:flex;align-items:center;justify-content:space-between;padding:14px 2px;font-size:16px;font-weight:500;color:var(--ink);border-top:1px solid var(--line)}
+    .mnav a:first-child{border-top:0}
+    .mnav svg{width:14px;height:14px;opacity:.5;transform:rotate(-90deg)}
+    .topbar.open .mnav{max-height:440px;padding-bottom:10px}
+  }
+  @media (max-width:560px){ .nav{padding:0 16px;height:60px} .mnav{padding:0 16px} .nav .logo img{height:23px} }
+
+  /* ---------- hero text ---------- */
+  .hero{max-width:880px;margin:0 auto;padding:0 24px;text-align:center}
+  /* announcement banner above the headline: a small black square with the bolt, then the line */
+  .ann{display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 14px 0 4px;margin-bottom:24px;border:1px solid var(--line2);border-radius:9px;background:#fff;font-size:13.5px;font-weight:500;color:var(--ink2);transition:border-color .15s}
+  .ann:hover{border-color:#cfcfd4}
+  /* the number lives in the black square: the banner's one fact, set like data (no decorative icon) */
+  .ann b{display:grid;place-items:center;min-width:28px;height:26px;padding:0 6px;border-radius:6px;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(#2f5cff,#0a1a6e);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);
+    text-shadow:0 1px 2px rgba(0,10,60,.55);color:#fff;font-size:13px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  @media (max-width:560px){ .ann{height:auto;min-height:34px;padding:4px 12px 4px 4px;font-size:12.5px;text-align:left;line-height:1.35} }
+  /* same type as before: Inter 400, one colour */
+  h1{font-weight:400;font-size:clamp(38px,5.6vw,66px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+  h1 em{font-style:normal;color:inherit}
+  .sub{margin:22px auto 0;max-width:600px;font-size:18px;line-height:1.55;color:#55555c;text-wrap:balance}
+  .ctas{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  /* ---------- the dashboard panel (Perflo's dark dashboard, with the decorative bits taken out) ---------- */
+  .frame{position:relative;max-width:1240px;margin:0 auto;border-radius:20px;overflow:hidden;isolation:isolate;
+    background:radial-gradient(90% 80% at 30% 0%, #2f5cff 0%, #142a8a 40%, #070b22 100%)}
+  /* WebGL blue field behind the dashboard (CSS gradient above is the fallback) */
+  .ann b .fx{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1}
+  .frame .fx{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1}
+  .stage{position:relative;padding:48px 48px 0;height:620px;overflow:hidden;
+}
+  .dash{--t:#f1f1f3;--m:#8c8c95;--l:rgba(255,255,255,.08);--p:rgba(255,255,255,.04);
+    display:grid;grid-template-columns:210px minmax(0,1fr) 300px;color:var(--t);font-size:14px;min-height:640px;
+    background:#0d0d0f;border:1px solid rgba(255,255,255,.09);border-bottom:0;border-radius:16px 16px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .side{border-right:1px solid var(--l);padding:22px 14px}
+  .who{font-size:15px;font-weight:500;padding:4px 10px 18px}
+  .menu a{display:block;padding:9px 10px;border-radius:9px;color:var(--m);font-weight:500;font-size:14.5px}
+  .menu a.on{background:rgba(255,255,255,.07);color:var(--t)}
+  .main{min-width:0;border-right:1px solid var(--l)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--l)}
+  .stat{padding:20px 22px}
+  .stat + .stat{border-left:1px solid var(--l)}
+  .stat span{display:block;font-size:13.5px;color:var(--m)}
+  .stat b{display:block;margin-top:8px;font-size:28px;font-weight:500;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+  .tbl-h{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--l)}
+  .tbl-h h3{font-size:14px;font-weight:500;color:var(--m)}
+  .s{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;white-space:nowrap}
+  .s i{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .s.ok{color:#4ade80} .s.wait{color:#fbbf24} .s.bad{color:#f87171} .s.p{color:var(--m)} .s.p i{display:none} .s.live{color:#4ade80}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) 90px 104px;gap:16px;align-items:center;padding:12px 22px;border-bottom:1px solid var(--l);transition:background .15s}
+  .row:hover{background:rgba(255,255,255,.025)}
+  .row .t{font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .d{color:var(--m);font-size:13px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .a{text-align:right;font-size:14.5px;font-variant-numeric:tabular-nums;font-weight:500}
+  .row .st{text-align:right}
+  /* merchant logos: Perflo's own sprite (30px cells at 480px), the colour in the dashboard */
+  .mi{width:30px;height:30px;flex:none;border-radius:8px;background:url("https://perflo.ai/site-assets/82e3f0497b25a6496ed4a16ef545a66b.webp") 0 0/480px auto no-repeat}
+  .row .who2{display:flex;align-items:center;gap:14px;min-width:0}
+  .row .who2 > div{min-width:0}
+  /* status chips (soft tint, same colour family as the text) */
+  .chip{display:inline-flex;justify-content:center;align-items:center;width:100px;height:28px;border-radius:9px;font-size:13px;font-weight:500;white-space:nowrap}
+  .chip.ok{background:rgba(74,222,128,.13);color:#7ee2a8}
+  .chip.wait{background:rgba(251,191,36,.16);color:#fcd06b}
+  .chip.bad{background:rgba(248,113,113,.17);color:#fb9a9a}
+  .chip.p{background:rgba(255,255,255,.08);color:#d9d9de}
+  .card .m{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+  .card .m i{width:18px;height:18px;border-radius:5px;background:url("https://perflo.ai/site-assets/82e3f0497b25a6496ed4a16ef545a66b.webp") -234px -180px/288px auto no-repeat}
+  .aside{padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+  .card{border-radius:14px;padding:16px;background:linear-gradient(160deg,#1d1d21,#0c0c0e);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  .card .top{display:flex;justify-content:space-between;align-items:center}
+  .card .top img{height:17px;filter:invert(1) brightness(1.2)}
+  .card .top span,.card .k{font-size:12.5px;color:var(--m)}
+  .card .m{text-align:right;font-size:14px;font-weight:500;margin-top:18px}
+  .card .n{margin-top:22px;font-size:14px;letter-spacing:.08em;color:#d6d6da;font-variant-numeric:tabular-nums}
+  .card .c{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}
+  .card .c b{font-size:22px;font-weight:500;letter-spacing:-.02em}
+  .card .c b small{font-size:12.5px;font-weight:400;color:var(--m);margin-right:6px;letter-spacing:0}
+  .pan{border-radius:14px;padding:16px;background:var(--p);border:1px solid var(--l)}
+  .pan h4{font-size:14.5px;font-weight:500;margin-bottom:10px}
+  .kv{display:flex;justify-content:space-between;padding:5px 0;font-size:14px;font-variant-numeric:tabular-nums}
+  .kv span:first-child{color:var(--m)}
+  .meter{height:4px;border-radius:2px;background:rgba(255,255,255,.1);margin-top:12px;overflow:hidden}
+  .meter i{display:block;height:100%;width:72%;background:#4ade80}
+
+
+  /* ---------- backers strip ---------- */
+  /* backers strip: label on the left, then one scrolling row of logos (no rules) */
+  .strip{}
+  .strip-in{max-width:1240px;margin:0 auto;padding:0 24px;display:flex;align-items:center;min-height:72px}
+  .strip p{flex:none;font-size:15px;font-weight:500;color:var(--ink2);max-width:170px;line-height:1.35;padding-right:32px;margin-right:8px;align-self:stretch;display:flex;align-items:center}
+  .marq{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)}
+  .track{display:flex;width:max-content;animation:slide 60s linear infinite}
+  .marq:hover .track{animation-play-state:paused}
+  .logos{display:flex;align-items:center;gap:32px;padding-right:32px}
+  .lg{display:inline-flex;align-items:center;gap:9px;font-size:18px;font-weight:500;color:#76767d;filter:grayscale(1);white-space:nowrap}
+  .lg i{width:24px;height:24px;border-radius:6px;background:url("https://perflo.ai/site-assets/da16802abcd40a27b1b9db65670bed13.webp") 0 0/408px auto no-repeat}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){ .track{animation:none} }
+
+  /* ---------- merchants: headline + a grid of slots, the last slot opens the catalog ---------- */
+  .merch{max-width:1240px;margin:0 auto;padding:96px 24px 0}
+  .merch h2{font-size:clamp(28px,3.4vw,40px);font-weight:400;letter-spacing:-.03em;line-height:1.12;text-align:center;max-width:720px;margin:0 auto 40px;text-wrap:balance;color:var(--ink)}
+  .mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:960px;margin:0 auto;gap:1px;background:#ececef;border:1px solid #ececef;border-radius:16px;overflow:hidden}
+  .mc{display:flex;align-items:center;gap:14px;padding:22px 22px;background:#fff;min-width:0;font-size:16px;font-weight:500;color:var(--ink)}
+  .mc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ml{--s:40px;width:var(--s);height:var(--s);flex:none;border-radius:10px;background:url("https://perflo.ai/site-assets/82e3f0497b25a6496ed4a16ef545a66b.webp") 0 0/calc(var(--s)*16) auto no-repeat;background-position:calc(var(--s)*var(--x)*-1) calc(var(--s)*var(--y)*-1)}
+  .mc.more{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;background:#fafafa;transition:background .15s}
+  .mc.more:hover{background:#f3f3f5}
+  .mc.more b{font-size:16px;font-weight:600}
+  .mc.more span{font-size:14px;color:var(--ink2)}
+  @media (max-width:560px){ .merch{padding:64px 12px 0} .merch h2{font-size:26px} .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))} .mc.more{grid-column:1/-1} .mc{padding:16px 14px;gap:10px;font-size:14.5px} .ml{--s:32px} }
+  /* scroll reveal: letters start light, the blue liquid passes through them, they settle in black */
+  [data-shine] .w{display:inline-block;white-space:nowrap}
+  [data-shine] .c{color:#d6d6db;transition:color .35s}
+  [data-shine] .c.on{color:var(--ink)}
+  /* one continuous liquid across the whole headline: each letter shows its own slice (--o = its x) of a 600px repeating sheen */
+  @property --sh{syntax:"<length>";inherits:true;initial-value:0px}
+  [data-shine]{animation:lq 2.4s linear infinite}
+  [data-shine] .c.lq{color:transparent;-webkit-background-clip:text;background-clip:text;
+    background-image:linear-gradient(100deg,#0a1a6e 0%,#2f5cff 20%,#a9c8ff 36%,#eef4ff 44%,#3f6dff 58%,#0b1f8a 78%,#0a1a6e 100%);
+    background-size:600px 100%;background-repeat:repeat-x;background-position:calc(var(--o,0px) + var(--sh)) 0}
+  @keyframes lq{to{--sh:600px}}
+  @media (prefers-reduced-motion:reduce){ [data-shine] .c{color:var(--ink)!important;background:none!important;animation:none!important} }
+  /* ===================== the story ===================== */
+  .story{--ink:#0b0b0c;--ink2:#55555c;--mute:#8a8a92;--line:#ececef;--line2:#e2e2e6;--blue:#2f5cff;--red:#c2410c}
+  .story .sec{position:relative;max-width:1080px;margin:0 auto;padding:96px 24px 140px}
+  .sc-head{position:relative;z-index:2;text-align:center;max-width:760px;margin:0 auto}
+  .sc-head h2{font-size:clamp(32px,4.2vw,52px);font-weight:400;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+  .sc-head p{margin-top:18px;font-size:18px;line-height:1.5;color:var(--ink2);text-wrap:balance}
+
+  /* thread: light grey ahead, blue liquid where you are, black behind (same idea as the headline reveal) */
+  .th{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+  .th path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5}
+  .th .ahead{stroke:#e6e6ea}
+  .th .behind{stroke:var(--ink)}
+  .lqc{position:fixed;left:0;top:0;pointer-events:none;z-index:0}   /* screen-sized: only the visible stretch is painted */
+
+  .steps{position:relative;z-index:1;margin-top:150px;display:flex;flex-direction:column;gap:190px}
+  .step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+  .step.r .sc-card{order:2}
+  .cap .sc-n{font-size:13px;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+  .cap h3{margin-top:8px;font-size:26px;font-weight:400;letter-spacing:-.025em}
+  .cap p{margin-top:8px;font-size:16px;line-height:1.5;color:var(--ink2);max-width:360px}
+  .step.r .cap{justify-self:end}
+  .cap.sc-bad .sc-n,.cap.sc-bad h3{color:var(--red)}
+  .cap.good .sc-n{color:var(--blue)}
+
+  .sc-card{position:relative;border-radius:16px;padding:18px;width:100%;max-width:440px;
+    /* no edge at all: the card is the page's own white, and a soft white haze around it melts it into the background */
+    background:#fff;border:0;
+    box-shadow:0 0 26px 14px rgba(255,255,255,.96)}
+  .step:not(.r) .sc-card{justify-self:end}
+  /* the thread melts into each card: a progressive blur just above and below the card edge */
+  .sc-card::before,.sc-card::after{content:"";position:absolute;left:0;right:0;height:44px;pointer-events:none;
+  }
+  .sc-card::before{bottom:100%;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.55));
+    -webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
+  .sc-card::after{top:100%;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0));
+    -webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+
+  .sc-k{font-size:12.5px;font-weight:500;color:var(--mute);margin-bottom:12px;display:flex;justify-content:space-between}
+  .sc-k .red{color:var(--red);font-variant-numeric:tabular-nums}
+  .sc-k .blue{color:var(--blue)}
+
+  .ask{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:12px;padding:6px 6px 6px 14px}
+  .ask span{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden}
+  .caret{display:inline-block;width:1.5px;height:18px;background:var(--ink);vertical-align:-3px;margin-left:1px}
+  .send{flex:none;height:34px;padding:0 14px;border-radius:9px;background:#1a1a1d;color:#fff;font-size:14px;font-weight:500;display:grid;place-items:center;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.45)}
+
+  .q{border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink2);margin-bottom:10px}
+  .sc-row{display:flex;align-items:center;gap:12px;padding:10px 4px;border-top:1px solid var(--line)}
+  .sc-row:first-of-type{border-top:0}
+  .sc-ml{--s:30px;width:var(--s);height:var(--s);flex:none;border-radius:8px;background:url("https://perflo.ai/site-assets/82e3f0497b25a6496ed4a16ef545a66b.webp") 0 0/calc(var(--s)*16) auto no-repeat;background-position:calc(var(--s)*var(--x)*-1) calc(var(--s)*var(--y)*-1)}
+  .sc-row .sc-t{flex:1;min-width:0}
+  .sc-row b{display:block;font-size:14.5px;font-weight:500}
+  .sc-row small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+  .sc-row .sc-p{font-size:14.5px;font-weight:500;font-variant-numeric:tabular-nums}
+  .sc-row.ghost{opacity:.35}
+  .sc-row.best{background:#f5f8ff;border-radius:10px;border-top-color:transparent}
+  .sc-row.best + .sc-row{border-top-color:transparent}
+  .sc-row.best small{color:var(--blue)}
+  .sc-row .dim{color:var(--mute);text-decoration:line-through;text-decoration-color:#c9c9ce}
+
+  /* choose */
+  .cart{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .cart span{font-size:14px;color:var(--ink2)}
+  .cart b{font-size:28px;font-weight:400;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .sc-btn{margin-top:14px;height:40px;border-radius:10px;background:#1a1a1d;color:#fff;font-size:14.5px;font-weight:500;display:grid;place-items:center;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.45)}
+
+  /* pay: the problem */
+  .msg{font-size:15px;line-height:1.5;color:var(--ink2)}
+  .msg b{font-weight:400;color:var(--ink)}
+  .wallx{margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:#fff4ee;color:#9a3412;font-size:14px}
+  .todo{display:flex;align-items:center;gap:12px;padding:10px 2px;border-top:1px solid var(--line);font-size:14.5px}
+  .todo:first-of-type{border-top:0}
+  .todo i{width:15px;height:15px;border:1.5px solid #c4c4ca;border-radius:4px;flex:none}
+  .ask2{margin-top:10px;font-size:15px}
+
+  /* fix */
+  .ln{display:flex;justify-content:space-between;padding:9px 2px;font-size:14.5px;border-top:1px solid var(--line)}
+  .ln:first-of-type{border-top:0}
+  .ln span:first-child{color:var(--ink2)}
+  .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
+  .tot span{font-size:14px;color:var(--ink2)}
+  .tot b{font-size:30px;font-weight:400;letter-spacing:-.03em}
+  .rc small{display:block;margin-top:6px;font-size:12.5px;color:var(--mute)}
+
+
+  /* ---------- the dial ---------- */
+  .fx-wrap{position:relative;height:640vh;height:640svh}
+  .fx-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,6vh,64px);padding:24px}
+  .fx-head{text-align:center;max-width:620px}
+  .fx-head .sc-n{font-size:13px;font-weight:500;color:var(--blue)}
+  .fx-head p{margin-top:10px;font-size:clamp(18px,2vw,24px);letter-spacing:-.02em;line-height:1.35;text-wrap:balance}
+  .dial{position:relative;width:min(72vh,660px,92vw);aspect-ratio:1}
+  .dial canvas{position:absolute;left:0;width:100%;pointer-events:none}
+  .lbls span{position:absolute;transform:translate(-50%,-50%);font-size:14px;font-weight:500;color:#c4c4ca;white-space:nowrap;transition:color .3s}
+  .lbls span.on{color:var(--ink)}
+  .lbls span i{font-style:normal;font-size:11.5px;margin-right:6px;font-variant-numeric:tabular-nums;opacity:.7}
+  .lbls span.on i{color:var(--blue);opacity:1}
+  .ctr{position:absolute;inset:22%;display:grid;place-items:center}
+  .v{grid-area:1/1;width:100%;opacity:0;transform:translateY(8px) scale(.98);filter:blur(4px);transition:opacity .4s,transform .4s,filter .4s;pointer-events:none}
+  .v.on{opacity:1;transform:none;filter:none}
+  .v .sc-k{font-size:12.5px;font-weight:500;color:var(--mute);margin-bottom:10px;text-align:center}
+  .v .ask{padding:9px 12px}
+  .v .ask span{font-size:13.5px;white-space:normal}
+  .mini{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:13.5px;border-top:1px solid var(--line)}
+  .mini:first-of-type{border-top:0}
+  .mini .sc-ml{--s:22px;border-radius:6px}
+  .mini b{margin-left:auto;font-weight:500;font-variant-numeric:tabular-nums}
+  .mini.best{color:var(--blue)} .mini.dim{color:var(--mute)} .mini.dim b{text-decoration:line-through;text-decoration-color:#c9c9ce}
+  .v .big{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;text-align:center;margin-top:10px;font-variant-numeric:tabular-nums}
+  .v.end{text-align:center}
+  .v .sc-sub{margin-top:4px;font-size:14px;color:var(--ink2)}
+  .tick{width:56px;height:56px;display:block;margin:0 auto}
+  .tick path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .6s .15s}
+  .v.end.on .tick path{stroke-dashoffset:0}
+  @media (max-width:820px){
+    /* phones: one column, but the captions alternate sides like the web, so the thread can zigzag down the free side */
+    .steps{gap:64px;padding-left:0;margin-top:72px}
+    .step{grid-template-columns:minmax(0,1fr);gap:28px}
+    .step.r .sc-card{order:0}
+    .step .sc-card,.step:not(.r) .sc-card{justify-self:stretch;max-width:none}
+    .cap{order:-1;max-width:64%}
+    .step:not(.r) .cap{justify-self:start}
+    .step.r .cap{justify-self:end;text-align:right}
+    .step.r .cap p{margin-left:auto}
+  }
+
+  @media (max-width:560px){
+    .story .fx-pin{overflow:hidden;gap:clamp(20px,4svh,40px);padding:76px 16px 24px}
+    .story .fx-head p{font-size:17px}
+    .story .dial{width:min(90vw,56svh)}
+    .story .lbls{display:none}
+    .story .ctr{inset:20%}
+    .story .v .ask{padding:7px 10px}
+    .story .v .sc-k{font-size:11.5px;margin-bottom:6px;color:var(--blue)}
+    .story .mini{font-size:12px;padding:4px 0;gap:8px}
+    .story .mini .sc-ml{--s:18px}
+    .story .v .big{font-size:24px;margin-top:4px}
+    .story .v .ask span{font-size:12px}
+    .story .tick{width:36px;height:36px}
+  }
+
+  /* ---------- the two layouts ---------- */
+  .sec-hero-A{padding:72px 0 64px}
+  .sec-hero-B{padding:84px 0 56px}
+  .sec-frame-B{padding:0 20px}
+  .pad{padding:24px 20px 0}
+  @media (max-width:760px){ .sec-frame-B{padding:0 12px} .pad{padding:16px 12px 0} }
+  body.A .only-B, body.B .only-A{display:none}
+  body.B .strip{margin-top:36px}
+
+  /* ---------- compare toggle (not part of the design) ---------- */
+  .tog{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;gap:2px;padding:3px;border-radius:10px;background:#141416;border:1px solid #000;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+  .tog button{color:rgba(255,255,255,.6);font-size:12.5px;font-weight:500;padding:7px 12px;border-radius:7px}
+  .tog button.on{background:#fff;color:#141416}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1100px){ .links{display:none} .nav .btn{margin-left:auto} .dash{grid-template-columns:190px minmax(0,1fr)} .aside{display:none} .main{border-right:0} .stage{padding:32px 28px 0} }
+  @media (max-width:760px){
+    .dash{grid-template-columns:1fr} .side{display:none} .stage{height:520px;padding:16px 12px 0}
+    .stats{grid-template-columns:1fr 1fr} .stat:nth-child(3){display:none}
+    .row{grid-template-columns:minmax(0,1fr) 76px;padding:12px 16px} .row .who2{gap:11px} .row .st{display:none} .stat{padding:16px} .stat b{font-size:22px} .tbl-h{padding:14px 16px}
+    .strip-in{flex-direction:column;align-items:stretch;gap:14px;padding:20px 0} .strip p{max-width:none;border-right:0;padding:0 16px;margin:0;font-size:14px}
+    .lg{font-size:16px} .logos{gap:32px;padding-right:32px}
+    .sec-hero-A{padding:48px 0 44px} .sec-hero-B{padding:52px 0 40px}
+    .sub{font-size:17px}
+    .frame{border-radius:16px}
+  }
+  /* smooth scroll (Lenis) */
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  .lenis.lenis-stopped{overflow:hidden}
+  /* liquid-rim button: the liquid fills the button, the dark face sits 1.5px inside it, so only a thin moving rim shows */
+  .btn.lqb{position:relative;isolation:isolate;overflow:hidden;padding:0;border:0;background:#0f0f11;box-shadow:none}
+  .btn.lqb:hover{background:#0f0f11}
+  .lqb-fx{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1;border-radius:inherit}
+  .lqb-in{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:calc(100% - 3px);margin:1.5px;padding:0 19px;border-radius:8.5px;
+    background:linear-gradient(#2a2a2e,#0f0f11);box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -2px 0 rgba(0,0,0,.35);transition:background .15s}
+  .btn.lqb:hover .lqb-in{background:linear-gradient(#36363b,#151518)}
+  .nav .btn.lqb{padding:0} .nav .lqb-in{padding:0 13px}
+
+/* phones: give the hero room to breathe (smaller sub, more air between banner, headline, sub and buttons) */
+@media (max-width:560px){
+  .sec-hero-A,.sec-hero-B{padding:84px 0 72px}
+  .hero{padding:0 22px}
+  .ann{margin-bottom:28px;min-height:30px;max-width:300px;gap:8px;padding:4px 10px 4px 4px;border-radius:8px;font-size:11.5px;line-height:1.35}
+  .ann b{min-width:24px;height:22px;padding:0 5px;border-radius:5px;font-size:11.5px}
+  h1{font-size:36px;line-height:1.06}
+  .sub{margin-top:18px;max-width:310px;font-size:15px;line-height:1.6;color:#6a6a71}
+  .ctas{margin-top:30px}
+}
+
+/* phones: each store sits centred in its cell (logo over the name), so the two columns read balanced, not left-heavy */
+@media (max-width:560px){
+  .mc{flex-direction:column;justify-content:center;text-align:center;padding:20px 10px 18px;gap:10px;font-size:14px}
+  .mc span{max-width:100%}
+  .mc.more{align-items:center;padding:18px 10px}
+}
+
+/* phones/tablets: "Built and backed by people from" sits centred above the logo ticker */
+@media (max-width:760px){ .strip p{justify-content:center;text-align:center} }
+
+/* progressive bottom blur (phones only): six stacked layers, each blurring more and masked to a lower band */
+.pblur{display:none}
+@media (max-width:560px){
+  .pblur{display:block;position:fixed;left:0;right:0;bottom:0;height:170px;pointer-events:none;z-index:40}
+  .pblur i{position:absolute;inset:0}
+  .pblur i:nth-child(1){backdrop-filter:blur(.5px);-webkit-backdrop-filter:blur(.5px);mask:linear-gradient(to bottom,transparent 0%,#000 16%,#000 32%,transparent 48%)}
+  .pblur i:nth-child(2){backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px);mask:linear-gradient(to bottom,transparent 16%,#000 32%,#000 48%,transparent 64%)}
+  .pblur i:nth-child(3){backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);mask:linear-gradient(to bottom,transparent 32%,#000 48%,#000 64%,transparent 80%)}
+  .pblur i:nth-child(4){backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);mask:linear-gradient(to bottom,transparent 48%,#000 64%,#000 80%,transparent 96%)}
+  .pblur i:nth-child(5){backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);mask:linear-gradient(to bottom,transparent 64%,#000 80%)}
+  .pblur i:nth-child(6){backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);mask:linear-gradient(to bottom,transparent 80%,#000 100%);background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.35))}
+}

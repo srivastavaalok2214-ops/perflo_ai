@@ -1,0 +1,129 @@
+/* ===================== Products: the reference layout ===================== */
+/* heading across the top, a hairline, then two columns split by a hairline: the names on the left (they stay on
+   screen), one block per product on the right: its line + button, then a panel on the blue liquid with the product */
+.pr { max-width: 1240px; margin: 0 auto; padding: 120px 24px 0; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+.pr-head { padding: 0 32px 48px; border-bottom: 1px solid var(--line); margin: 0 -24px; }
+.pr-lb { font-size: 13px; font-weight: 500; color: #2f5cff; }
+.pr-head h2 { margin-top: 12px; max-width: 640px; font-size: clamp(32px, 3.6vw, 46px); font-weight: 400; letter-spacing: -.035em; line-height: 1.06; text-wrap: balance; }
+.pr-sub { margin-top: 14px; max-width: 520px; font-size: 17px; line-height: 1.5; color: var(--ink2); }
+
+.pr-body { display: grid; grid-template-columns: 260px minmax(0, 1fr); margin: 0 -24px; }
+.pr-nav { border-right: 1px solid var(--line); padding: 56px 24px 56px 32px; }
+.pr-nav ol { position: sticky; top: 112px; list-style: none; margin: 0; padding: 0; }
+.pr-nav button { position: relative; display: block; width: 100%; padding: 9px 0 9px 18px; text-align: left; font-size: 15px; letter-spacing: -.01em; color: #a8a8af; transition: color .25s; cursor: pointer; }
+.pr-nav button::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: var(--ink); transform: scaleY(0); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.pr-nav button:hover { color: var(--ink2); }
+.pr-nav button.on { color: var(--ink); }
+.pr-nav button.on::before { transform: scaleY(1); }
+.pr-st { font-style: normal; font-size: 12px; font-weight: 500; color: #b45309; margin-left: 8px; white-space: nowrap; }
+.pr-st::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; margin-right: 6px; vertical-align: 1px; }
+
+.pr-right { padding: 56px 32px 96px 40px; display: flex; flex-direction: column; gap: 96px; }
+.pr-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.pr-line { font-size: 16px; line-height: 1.55; color: var(--mute); max-width: 480px; }
+.pr-line b { font-weight: 500; color: var(--ink); }
+.pr .pr-cta { flex: none; height: 40px; font-size: 14px; }
+
+/* ---------- the panels: the blue liquid behind, frosted white pieces on top ---------- */
+.pr-panel { position: relative; isolation: isolate; overflow: hidden; margin-top: 28px; border-radius: 18px; height: clamp(380px, 40vw, 470px);
+  display: grid; place-items: center; padding: 32px; background: radial-gradient(90% 80% at 30% 0%, #2f5cff 0%, #142a8a 40%, #070b22 100%); }
+.pr-panel .pr-fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
+.pr-stage { width: 100%; display: grid; place-items: center; }
+.pr-ml { --s: 30px; width: var(--s); height: var(--s); flex: none; border-radius: 8px; background: url("https://perflo.ai/site-assets/82e3f0497b25a6496ed4a16ef545a66b.webp") 0 0 / calc(var(--s) * 16) auto no-repeat; background-position: calc(var(--s) * var(--x) * -1) calc(var(--s) * var(--y) * -1); }
+.pv { width: 100%; max-width: 440px; color: var(--ink); }
+/* one frosted surface used by every piece */
+.pv-order, .pv-stats, .pv-vc.back, .pv-topup, .pv-sheet, .pv-log, .pv-big, .pv-bank {
+  background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.6), inset 0 1px 0 #fff; }
+
+/* 1. commerce: three orders fanned like receipts, the catalogue numbers under them */
+.pv-orders { position: relative; height: 196px; }
+.pv-order { position: absolute; left: 0; right: 0; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; font-size: 14px; }
+.pv-order div { flex: 1; min-width: 0; }
+.pv-order b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-order small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--mute); }
+.pv-order > span { font-weight: 500; font-variant-numeric: tabular-nums; }
+.pv-order.o1 { top: 0; transform: scale(.9) rotate(-2deg); opacity: .78; }
+.pv-order.o2 { top: 58px; transform: scale(.95) rotate(1.4deg); opacity: .9; }
+.pv-order.o3 { top: 118px; }
+.pv-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 14px; padding: 16px 8px; border-radius: 14px; }
+.pv-stats div { text-align: center; }
+.pv-stats b { display: block; font-size: 24px; font-weight: 400; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.pv-stats span { display: block; margin-top: 3px; font-size: 12px; color: var(--mute); }
+
+/* 2. scoped card: a real card shape out front, the user's other cards behind it, the top-up to the exact amount */
+.pv-scoped { position: relative; height: 300px; }
+.pv-vc { position: absolute; left: 50%; width: 320px; margin-left: -160px; border-radius: 16px; }
+.pv-vc.back { height: 58px; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; font-size: 13.5px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.pv-vc.b2 { top: 0; transform: scale(.88); opacity: .7; }
+.pv-vc.b1 { top: 26px; transform: scale(.94); opacity: .85; }
+.pv-vc.front { top: 58px; height: 188px; padding: 18px 20px; color: #fff; display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(150deg, #26262b 0%, #0d0d10 60%, #18181c 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.06); }
+.pv-vc-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #c9c9d1; }
+.pv-vc-top img { height: 16px; filter: invert(1) brightness(1.2); }
+.pv-vc-num { font-size: 15px; letter-spacing: .12em; color: #e6e6ea; font-variant-numeric: tabular-nums; }
+.pv-vc-amt { display: flex; justify-content: space-between; align-items: baseline; }
+.pv-vc-amt small { font-size: 12.5px; color: #4ade80; }
+.pv-vc-amt b { font-size: 30px; font-weight: 400; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.pv-topup { position: absolute; left: 50%; bottom: 0; width: 320px; margin-left: -160px; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; font-size: 13px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.pv-topup i { flex: 1; height: 6px; border-radius: 6px; background: rgba(10,26,110,.08); overflow: hidden; }
+.pv-topup em { display: block; height: 100%; width: 100%; border-radius: inherit; background: linear-gradient(90deg, #4ade80, #16a34a); }
+
+/* 3. card vault: the approval sheet the user sees, with the Face ID frame */
+.pv-vault { display: grid; place-items: center; }
+.pv-sheet { width: 300px; padding: 14px 22px 22px; border-radius: 26px; text-align: center; }
+.pv-grab { width: 40px; height: 5px; border-radius: 5px; background: rgba(0,0,0,.14); margin: 0 auto 14px; }
+.pv-k { font-size: 13px; font-weight: 500; color: var(--mute); }
+.pv-amt { margin-top: 6px; font-size: 40px; font-weight: 400; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.pv-m { margin-top: 2px; font-size: 13.5px; color: var(--mute); }
+.pv-scan { position: relative; width: 74px; height: 74px; margin: 18px auto 0; display: grid; place-items: center; }
+.pv-scan i { position: absolute; width: 18px; height: 18px; border: 2.5px solid #2f5cff; }
+.pv-scan i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 10px; }
+.pv-scan i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 10px; }
+.pv-scan i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 10px; }
+.pv-scan i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 10px; }
+.pv-scan span { font-size: 11.5px; font-weight: 500; color: #2f5cff; }
+.pv-btn { margin-top: 18px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 14.5px; font-weight: 500; color: #fff; background: linear-gradient(#2a2a2e, #0f0f11); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -2px 0 rgba(0,0,0,.35); }
+
+/* 4. pay per use: the call, the 402, the payment, the answer */
+.pv-402 { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: stretch; }
+.pv-log { padding: 16px 18px; border-radius: 14px; font: 500 13.5px/2 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink2); }
+.pv-log .m { display: inline-block; width: 42px; color: var(--mute); }
+.pv-log .c { display: inline-block; width: 42px; }
+.pv-log .warn { color: #b45309; } .pv-log .ok { color: #16a34a; }
+.pv-big { padding: 16px 20px; border-radius: 14px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.pv-big b { font-size: 40px; font-weight: 400; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.pv-big span { margin-top: 4px; font-size: 12.5px; color: var(--mute); }
+
+/* 5. banking: the treasury agent's day, what got through and what was stopped */
+.pv-bank { padding: 18px 20px; border-radius: 16px; }
+.pv-bh { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; }
+.pv-bh b { font-weight: 500; font-size: 15px; }
+.pv-bh span { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #2f5cff; }
+.pv-bh span i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pv-br { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(10,26,110,.08); }
+.pv-br b { display: block; font-size: 14px; font-weight: 500; }
+.pv-br small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--mute); }
+.pv-br .r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pv-br small.g { color: #16a34a; } .pv-br small.x { color: #dc2626; }
+.pv-rails { padding-top: 10px; border-top: 1px solid rgba(10,26,110,.08); font-size: 12px; letter-spacing: .04em; color: var(--mute); text-align: center; }
+
+/* tablet / phone: the names become a row over the blocks */
+@media (max-width: 900px) {
+  .pr { padding: 88px 16px 0; border: 0; }
+  .pr-head { padding: 0 0 32px; margin: 0; }
+  .pr-body { grid-template-columns: minmax(0, 1fr); margin: 0; }
+  .pr-nav { border-right: 0; border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .pr-nav ol { position: static; display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+  .pr-nav ol::-webkit-scrollbar { display: none; }
+  .pr-nav button { white-space: nowrap; padding: 6px 0; }
+  .pr-nav button::before { left: 0; right: 0; top: auto; bottom: -15px; width: auto; height: 2px; transform: scaleX(0); }
+  .pr-nav button.on::before { transform: scaleX(1); }
+  .pr-right { padding: 40px 0 72px; gap: 64px; }
+  .pr-top { flex-direction: column; gap: 16px; }
+  .pr-panel { height: auto; min-height: 360px; padding: 24px 14px; }
+  .pv-stats { grid-template-columns: repeat(2, 1fr); row-gap: 12px; }
+  .pv-vc, .pv-topup { width: 280px; margin-left: -140px; }
+  .pv-402 { grid-template-columns: minmax(0, 1fr); }
+  .pv-sheet { width: 100%; max-width: 300px; }
+}
